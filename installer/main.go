@@ -201,7 +201,9 @@ func adb(args ...string) string {
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), limit)
 	defer cancel()
-	out, _ := exec.CommandContext(ctx, adbPath, args...).CombinedOutput()
+	c := exec.CommandContext(ctx, adbPath, args...)
+	noWindow(c)
+	out, _ := c.CombinedOutput()
 	return strings.TrimSpace(strings.ReplaceAll(string(out), "\r", ""))
 }
 
